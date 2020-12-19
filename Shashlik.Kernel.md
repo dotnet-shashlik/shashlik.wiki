@@ -251,7 +251,7 @@ Shashlik 已定义`Transient`、`Singleton`、`Scoped`三个特性来用于注�
 
 ### LatestImplementation
 
-特性`LatestImplementationAttribute`用于标记实现类作为最后的实现类，一般用于某接口有多个实现时需要指定某个类为最后的实现，在依赖注入系统中，一个服务可能会有多个实现，但最后使用时`GetService`都是获取的最后一个实现类。那么这个特性就是满足这个需求。例：
+特性`LatestImplementationAttribute`用于标记实现类作为最后的实现类，一般用于某接口有多个实现时需要指定某个类为最后的实现，在依赖注入系统中，一个服务可能会有多个实现，但最后使用时`GetService`都是获取的最后一个实现类。那么这个特性就是满足这个需求。**一个服务有多个实现类都定义了`LatestImplementationAttribute`将变得毫无意义且最后的结果可能不是预期的**。例：
 
 ```c#
     [Singleton]
